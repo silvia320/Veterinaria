@@ -1,0 +1,42 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Editar' : 'Nuevo' }} mascota</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-dialog-content>
+    <div class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre</mat-label>
+      <input matInput type="text" formControlName="Nombre" maxlength="60">
+      <mat-error>{{ errorText(form.controls['Nombre']) }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Especie</mat-label>
+      <input matInput type="text" formControlName="Especie" maxlength="40">
+      <mat-error>{{ errorText(form.controls['Especie']) }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Raza</mat-label>
+      <input matInput type="text" formControlName="Raza" maxlength="60">
+      <mat-error>{{ errorText(form.controls['Raza']) }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Fecha nacimiento</mat-label>
+      <input matInput [matDatepicker]="pkFechaNacimiento" formControlName="FechaNacimiento">
+      <mat-datepicker-toggle matSuffix [for]="pkFechaNacimiento"></mat-datepicker-toggle>
+      <mat-datepicker #pkFechaNacimiento></mat-datepicker>
+      <mat-error>{{ errorText(form.controls['FechaNacimiento']) }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Peso</mat-label>
+      <input matInput type="number" formControlName="Peso" step="any">
+      <mat-error>{{ errorText(form.controls['Peso']) }}</mat-error>
+    </mat-form-field>
+    <div class="full"><mat-checkbox formControlName="Activa">Activa</mat-checkbox></div>
+    </div>
+    <p class="form-error" *ngIf="serverMessage">{{ serverMessage }}</p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancelar</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="saving">Guardar</button>
+  </mat-dialog-actions>
+</form>
